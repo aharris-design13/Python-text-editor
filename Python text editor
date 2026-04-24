@@ -1,0 +1,88 @@
+def print_menu():
+    print("MENU\nc - Number of non-whitespace characters\nw - Number of words\nf - Fix capitalization\nr - Replace punctuation\ns - Shorten spaces\nq - Quit")
+def get_num_of_non_WS_characters(text_sample):
+    return len(text_sample.replace(" ", ""))
+def get_num_of_words(text_sample):
+    num_word_spaces = text_sample.split()
+    return len(num_word_spaces)
+def fix_capitalization(text_sample):
+    i = 0
+    capitalized_text = ""
+    make_letter_upper = True
+    for element in text_sample:
+        if element == " ":
+            capitalized_text += element
+            continue
+        if make_letter_upper == True:
+            capitalized_text += element.upper()
+            i += 1
+            make_letter_upper = False
+        else:
+            capitalized_text += element
+        if element == "." or element == "?" or element == ":" or element == "!":
+            make_letter_upper = True
+    return capitalized_text, i
+def replace_punctuation(text_sample, exclamation_count=0, semicolon_count=0):
+    new_string = ""
+    for character in text_sample:
+        if character == "!":
+            new_string += "."
+            exclamation_count += 1
+        elif character == ";":
+            new_string += ","
+            semicolon_count += 1
+        else:
+            new_string += character
+    return new_string
+def shorten_space(text_sample):
+    correct_spaces_text = ""
+    remove_next_space = False
+    for character in text_sample:
+        if character == " " and remove_next_space == True:
+            continue
+        else:
+            correct_spaces_text += character
+        if character == " ":
+            remove_next_space = True
+        else:
+            remove_next_space = False
+    return correct_spaces_text
+
+            
+
+        
+def execute_menu(user_choice, sample_text):
+    if user_choice == "c":
+        print(f"Number of non-whitespace characters: {get_num_of_non_WS_characters(sample_text)}")
+    elif user_choice == "w":
+        print(f"Number of words: {get_num_of_words(sample_text)}")
+    elif user_choice == "f":
+        capitalized_text, i = fix_capitalization(sample_text)
+        print(f"Number of letters capitalized: {i}")
+        print(f"Edited text: {capitalized_text}")
+    elif user_choice == "r":
+        new_string = replace_punctuation(sample_text)
+        exclamation_count = sample_text.count("!")
+        semicolon_count = sample_text.count(";")
+        print(f"Punctuation replaced")
+        print(f"exclamation_count: {exclamation_count}")
+        print(f"semicolon_count: {semicolon_count}")
+        print("Edited text:", new_string)
+    elif user_choice == "s":
+        print(f"Edited text: {shorten_space(sample_text)}")
+        
+
+if __name__ == "__main__":
+    user_string = input("Enter a sample text:\n")
+    print("")
+    print(f"You entered: {user_string}")
+    print("")
+    print_menu()
+    print("")
+    input_choice = input("Choose an option:\n")
+    while input_choice != "q":
+        execute_menu(input_choice, user_string)
+        print()
+        print_menu()
+        print()
+        input_choice = input("Choose an option:\n")
